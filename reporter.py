@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Report generation — terminal summary, JSON, and CSV output formats."""
 
+from io import open
+
 import json
 import time
 
@@ -128,7 +130,11 @@ def generate_csv_report(results, filepath=None):
         CSV string when filepath is None.
     """
     import io
-    output = io.StringIO()
+    try:
+        from StringIO import StringIO
+        output = StringIO()
+    except ImportError:
+        output = io.StringIO()
 
     headers = ['状态', '源路径', '目标路径', '大小(字节)', '文件类型', '分类规则', '操作方式']
     output.write(','.join(headers) + '\n')

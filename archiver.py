@@ -4,6 +4,11 @@
 import os
 import shutil
 
+try:
+    input = raw_input
+except NameError:
+    pass
+
 from models import (
     ARCHIVE_COPY, ARCHIVE_MOVE, ARCHIVE_SYMLINK, ARCHIVE_HARDLINK,
     CONFLICT_SKIP, CONFLICT_RENAME, CONFLICT_OVERWRITE, CONFLICT_ASK,

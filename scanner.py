@@ -150,21 +150,33 @@ def scan_multiple(source_dirs, scanner_config, verbose=False, skip_mime=False):
                                      skip_mime=skip_mime)
             all_entries.extend(entries)
     else:
-        from concurrent.futures import ThreadPoolExecutor, as_completed
-        all_entries = []
-        with ThreadPoolExecutor(max_workers=min(len(source_dirs), 4)) as executor:
-            futures = {
-                executor.submit(scan_directory, src, scanner_config,
-                                verbose, skip_mime): src
-                for src in source_dirs
-            }
-            for future in as_completed(futures):
-                src = futures[future]
-                try:
-                    entries = future.result()
-                    all_entries.extend(entries)
-                except (OSError, IOError) as e:
-                    print(SCAN_ACCESS_DENIED % (src + ': ' + str(e)))
+        try:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+        except ImportError:
+            # Python 2.7 without futures package — fall back to sequential
+            ThreadPoolExecutor = None
+
+        if ThreadPoolExecutor is not None:
+            all_entries = []
+            with ThreadPoolExecutor(max_workers=min(len(source_dirs), 4)) as executor:
+                futures = {
+                    executor.submit(scan_directory, src, scanner_config,
+                                    verbose, skip_mime): src
+                    for src in source_dirs
+                }
+                for future in as_completed(futures):
+                    src = futures[future]
+                    try:
+                        entries = future.result()
+                        all_entries.extend(entries)
+                    except (OSError, IOError) as e:
+                        print(SCAN_ACCESS_DENIED % (src + ': ' + str(e)))
+        else:
+            all_entries = []
+            for src in source_dirs:
+                entries = scan_directory(src, scanner_config, verbose=verbose,
+                                         skip_mime=skip_mime)
+                all_entries.extend(entries)
 
     print(SCAN_DONE % len(all_entries))
     return all_entries

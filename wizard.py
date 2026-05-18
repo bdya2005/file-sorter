@@ -1,13 +1,19 @@
 # -*- coding: utf-8 -*-
 """Initial setup wizard — select archive root, compare disk vs config, edit keywords."""
 
+from __future__ import print_function
+from io import open
+
 import os
 import json
 import copy
 import shutil
 
-import tkinter as tk
-from tkinter import ttk, filedialog, messagebox, simpledialog
+import Tkinter as tk
+import ttk
+import tkFileDialog as filedialog
+import tkMessageBox as messagebox
+import tkSimpleDialog as simpledialog
 
 from config import BUILTIN_DEFAULTS, set_profile_rules, CONFIG_PATH, STATE_PATH, \
     normalize_target_key, get_profile
@@ -96,7 +102,7 @@ class SetupWizard(tk.Toplevel):
 
         # 隐藏状态变量（由 profile 列表驱动）
         self.target_var = tk.StringVar(value=self._target_root)
-        self.target_var.trace_add('write', lambda *a: self._schedule_target_change())
+        self.target_var.trace('w', lambda *a: self._schedule_target_change())
 
         # ── 目录管理与规则配置 ──
         sec2 = ttk.LabelFrame(main, text='目录管理与规则配置', padding=8)

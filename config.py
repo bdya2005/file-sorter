@@ -8,6 +8,8 @@ Priority (low to high):
     4. CLI argument overrides (apply_cli_overrides)
 """
 
+from io import open
+
 import os
 import json
 import copy

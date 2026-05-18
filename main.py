@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 """File classification and archiving tool — CLI entry point."""
 
+from __future__ import print_function
+
 import os
 import sys
 import argparse

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=文件分类归档工具
+Name[en]=File Sorter
+Comment=按规则自动分类和归档文件
+Comment[en]=Rule-driven file classification and archiving
+Exec=@@BIN_PATH@@ --gui
+Icon=file-sorter
+Terminal=false
+Categories=Utility;FileTools;FileManager;
+StartupNotify=true
+X-Deepin-Vendor=user
+X-Deepin-AppID=file-sorter

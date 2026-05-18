@@ -1,13 +1,17 @@
 # -*- coding: utf-8 -*-
 """Tkinter GUI — main window for file scanning, classification, and archive operations."""
 
+from io import open
+
 import os
 import sys
 import threading
 import webbrowser
 
-import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+import Tkinter as tk
+import ttk
+import tkFileDialog as filedialog
+import tkMessageBox as messagebox
 
 from i18n import APP_NAME, APP_VERSION
 from config import load_config, apply_cli_overrides, get_profile, STATE_PATH

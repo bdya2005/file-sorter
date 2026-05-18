@@ -1,12 +1,18 @@
 # -*- coding: utf-8 -*-
 """Uncategorized file handler — triage unmatched files and create classification rules."""
 
+from __future__ import print_function
+from io import open
+
 import os
 import json
 import copy
 
-import tkinter as tk
-from tkinter import ttk, filedialog, messagebox, simpledialog
+import Tkinter as tk
+import ttk
+import tkFileDialog as filedialog
+import tkMessageBox as messagebox
+import tkSimpleDialog as simpledialog
 
 from utils import human_size
 from config import BUILTIN_DEFAULTS, get_profile, ConfigTransaction, normalize_target_key, CONFIG_PATH

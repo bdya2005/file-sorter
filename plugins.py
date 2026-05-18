@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Plugin loader — dynamically load user-defined classification plugins."""
 
+from io import open
+
 import os
 import traceback
 
